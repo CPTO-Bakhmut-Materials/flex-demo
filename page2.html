@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Flexbox: Вирівнювання — justify-content, align-items, align-content</title>
+  <link rel="stylesheet" href="css/style_p2.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Flexbox — Вирівнювання</h1>
+      <span class="tag"><code class="inline-code">justify-content</code> · <code class="inline-code">align-items</code> · <code class="inline-code">align-content</code></span>
+    </header>
+
+    <div class="grid">
+      <!-- LEFT: THEORY -->
+      <aside class="card">
+        <div class="pane">
+          <h2>Що вирівнюємо?</h2>
+          <p><strong>justify-content</strong> керує розподілом <em>уздовж головної осі</em> (main axis), <strong>align-items</strong> — вирівнює <em>перпендикулярно до головної</em> (cross axis) для <em>одного рядка</em>, а <strong>align-content</strong> керує <em>проміжками між рядами/колонками</em> коли є кілька ліній (тобто при <code>flex-wrap</code> і коли утворились рядки).</p>
+
+          <h3>Головна/поперечна осі</h3>
+          <ul class="list-tight">
+            <li><code>flex-direction: row</code> ⇒ головна — горизонталь, поперечна — вертикаль.</li>
+            <li><code>flex-direction: column</code> ⇒ головна — вертикаль, поперечна — горизонталь.</li>
+          </ul>
+
+          <h3>Значення властивостей</h3>
+          <table class="tbl">
+            <tr class="row"><th>Властивість</th><th>Ключові значення</th><th>Пояснення</th></tr>
+            <tr class="row"><td><code>justify-content</code></td><td><code>flex-start</code>, <code>flex-end</code>, <code>center</code>, <code>space-between</code>, <code>space-around</code>, <code>space-evenly</code></td><td>Розподіл елементів вздовж головної осі.</td></tr>
+            <tr class="row"><td><code>align-items</code></td><td><code>stretch</code>, <code>flex-start</code>, <code>flex-end</code>, <code>center</code>, <code>baseline</code></td><td>Вирівнювання елементів по поперечній осі в межах одного рядка.</td></tr>
+            <tr class="row"><td><code>align-content</code></td><td><code>stretch</code>, <code>flex-start</code>, <code>flex-end</code>, <code>center</code>, <code>space-between</code>, <code>space-around</code>, <code>space-evenly</code></td><td>Розподіл рядків/колонок по поперечній осі (працює коли є <em>кілька ліній</em>).</td></tr>
+          </table>
+
+          <h3>Корисні нотатки</h3>
+          <ul class="muted list-tight">
+            <li><code>align-content</code> не має ефекту, якщо немає перенесення на кілька ліній (<code>flex-wrap: nowrap</code>) або висота/ширина контейнера під контент.</li>
+            <li><code>stretch</code> у <code>align-items</code> розтягує елементи по поперечній осі, якщо не зафіксовані їх власні розміри.</li>
+            <li>Проміжки керуються за допомогою <code>gap</code>, <code>row-gap</code>, <code>column-gap</code> — це окремо від <code>justify-*/align-*</code>.</li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- RIGHT: INTERACTIVE DEMO -->
+      <main class="card demoCard">
+        <div class="pane">
+          <h2>Інтерактивний приклад</h2>
+          <p class="muted">Керуйте властивостями вирівнювання. Для демонстрації <code>align-content</code> увімкніть перенесення і збільшіть доступний простір контейнера.</p>
+        </div>
+
+        <div class="pane control" id="controls">
+          <label>flex-direction
+            <select id="directionSel">
+              <option>row</option>
+              <option>row-reverse</option>
+              <option>column</option>
+              <option>column-reverse</option>
+            </select>
+          </label>
+          <label>flex-wrap
+            <select id="wrapSel">
+              <option>wrap</option>
+              <option>nowrap</option>
+              <option>wrap-reverse</option>
+            </select>
+          </label>
+          <label>justify-content
+            <select id="justifySel">
+              <option>flex-start</option>
+              <option>flex-end</option>
+              <option>center</option>
+              <option>space-between</option>
+              <option>space-around</option>
+              <option>space-evenly</option>
+            </select>
+          </label>
+          <label>align-items
+            <select id="alignItemsSel">
+              <option>stretch</option>
+              <option>flex-start</option>
+              <option>flex-end</option>
+              <option>center</option>
+              <option>baseline</option>
+            </select>
+          </label>
+          <label>align-content
+            <select id="alignContentSel">
+              <option>stretch</option>
+              <option>flex-start</option>
+              <option>flex-end</option>
+              <option>center</option>
+              <option>space-between</option>
+              <option>space-around</option>
+              <option>space-evenly</option>
+            </select>
+          </label>
+          <label>container size (px)
+            <input type="text" id="sizeInp" value="min-height:260;" />
+          </label>
+          <label>gap / row-gap / column-gap (px)
+            <input type="text" id="gapsInp" value="12 / 12 / 12" />
+          </label>
+        </div>
+
+        <div class="pane">
+          <div class="canvasWrap">
+            <div id="flexbox" class="flexbox">
+              <div class="item">1</div>
+              <div class="item" style="height:84px">2</div>
+              <div class="item">3</div>
+              <div class="item" style="height:48px">4</div>
+              <div class="item">5</div>
+              <div class="item">6</div>
+              <div class="item">7</div>
+              <div class="item">8</div>
+              <div class="item">9</div>
+              <div class="item">10</div>
+              <div class="item">11</div>
+              <div class="item">12</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pane">
+          <h3>Згенерований CSS для контейнера</h3>
+          <pre id="cssOut"><code>/* Копіюйте цей блок у свій проект */
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: stretch;
+  align-content: stretch;
+  gap: 12px;
+  row-gap: 12px; /* необов'язково, якщо використовуєте лише gap */
+  column-gap: 12px;
+  min-height: 260px; /* задайте простір, щоб побачити align-content */
+}</code></pre>
+        </div>
+      </main>
+    </div>
+
+    <section class="card" style="margin-top:18px">
+      <div class="pane">
+        <h2>Довідник значень (детально)</h2>
+        <h3>justify-content</h3>
+        <ul class="list-tight">
+          <li><code>flex-start</code> — елементи притиснені до початку головної осі.</li>
+          <li><code>flex-end</code> — до кінця головної осі.</li>
+          <li><code>center</code> — згуртовані в центрі.</li>
+          <li><code>space-between</code> — перший і останній по краях, решта з рівними проміжками між собою.</li>
+          <li><code>space-around</code> — рівні «половинні» проміжки навколо кожного елемента (краї мають половину відстані).</li>
+          <li><code>space-evenly</code> — рівна відстань і між елементами, і до країв.</li>
+        </ul>
+
+        <h3>align-items</h3>
+        <ul class="list-tight">
+          <li><code>stretch</code> (за замовч.) — розтягує по поперечній осі (якщо висота/ширина елемента не фіксована).</li>
+          <li><code>flex-start</code> — вирівнює по початку поперечної осі.</li>
+          <li><code>flex-end</code> — по кінцю поперечної осі.</li>
+          <li><code>center</code> — по центру поперечної осі.</li>
+          <li><code>baseline</code> — по типографській базовій лінії тексту.</li>
+        </ul>
+
+        <h3>align-content</h3>
+        <p>Працює, коли контейнер має кілька ліній (вмикайте <code>flex-wrap</code>) і є <em>вільний простір</em> по поперечній осі.</p>
+        <ul class="list-tight">
+          <li><code>stretch</code> — рядки/колонки розтягуються, заповнюючи весь поперечний простір.</li>
+          <li><code>flex-start</code> — рядки зібрані на початку поперечної осі.</li>
+          <li><code>flex-end</code> — на кінці поперечної осі.</li>
+          <li><code>center</code> — згруповані по центру.</li>
+          <li><code>space-between</code> — перший/останній у краях, між рядками рівні проміжки.</li>
+          <li><code>space-around</code> — рівні «половинні» проміжки навколо кожного рядка.</li>
+          <li><code>space-evenly</code> — рівні проміжки і між рядками, і до країв.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="wrap foot" style="padding:12px 0 32px">
+      Модуль «Flexbox», вирівнювання (<code>auto margin</code>) або кейси з <code>min/max-content</code>.
+    </footer>
+  </div>
+
+  <script src="js/app_p2.js"></script>
+</body>
+</html>

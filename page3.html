@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Флекс‑елементи</title>
+  <link rel="stylesheet" href="css/flex-elements.css" />
+</head>
+<body>
+  <header class="page-head">
+    <div class="wrap">
+      <h1>Флекс‑елементи</h1>
+      <p class="lead">Крути параметри контейнера та окремих елементів і одразу бач результат</p>
+    </div>
+  </header>
+
+  <main class="wrap main-grid">
+    <!-- Control Panel -->
+    <section class="controls card">
+      <h2>1) Налаштування <span class="mono">flex-container</span></h2>
+
+      <div class="grid-2">
+        <label>
+          flex-direction
+          <select id="direction">
+            <option value="row">row</option>
+            <option value="row-reverse">row-reverse</option>
+            <option value="column">column</option>
+            <option value="column-reverse">column-reverse</option>
+          </select>
+        </label>
+
+        <label>
+          flex-wrap
+          <select id="wrap">
+            <option value="nowrap">nowrap</option>
+            <option value="wrap">wrap</option>
+            <option value="wrap-reverse">wrap-reverse</option>
+          </select>
+        </label>
+
+        <label>
+          justify-content
+          <select id="justify">
+            <option>flex-start</option>
+            <option>center</option>
+            <option>flex-end</option>
+            <option>space-between</option>
+            <option>space-around</option>
+            <option>space-evenly</option>
+          </select>
+        </label>
+
+        <label>
+          align-items
+          <select id="alignItems">
+            <option>stretch</option>
+            <option>flex-start</option>
+            <option>center</option>
+            <option>flex-end</option>
+            <option>baseline</option>
+          </select>
+        </label>
+
+        <label>
+          align-content
+          <select id="alignContent">
+            <option>stretch</option>
+            <option>flex-start</option>
+            <option>center</option>
+            <option>flex-end</option>
+            <option>space-between</option>
+            <option>space-around</option>
+            <option>space-evenly</option>
+          </select>
+        </label>
+
+        <label>
+          gap (px)
+          <input id="gap" type="range" min="0" max="40" step="1" value="12" />
+          <span class="out" id="gapOut">12</span>
+        </label>
+
+        <label>
+          padding контейнера (px)
+          <input id="pad" type="range" min="0" max="40" step="1" value="10" />
+          <span class="out" id="padOut">10</span>
+        </label>
+
+        <label>
+          ширина контейнера (px або %)
+          <input id="width" type="text" value="100%" />
+        </label>
+      </div>
+    </section>
+
+    <!-- Item Panel -->
+    <section class="controls card">
+      <h2>2) Властивості <span class="mono">flex-item</span> (налаштовуються ПОЕЛЕМЕНТНО)</h2>
+
+      <div class="grid-3">
+        <label>
+          Елемент
+          <select id="itemPick">
+            <option value="1">#1</option>
+            <option value="2">#2</option>
+            <option value="3">#3</option>
+            <option value="4">#4</option>
+            <option value="5">#5</option>
+          </select>
+        </label>
+
+        <label>
+          order
+          <input id="order" type="number" step="1" value="0" />
+        </label>
+
+        <label>
+          align-self
+          <select id="alignSelf">
+            <option value="auto">auto</option>
+            <option value="flex-start">flex-start</option>
+            <option value="center">center</option>
+            <option value="flex-end">flex-end</option>
+            <option value="stretch">stretch</option>
+            <option value="baseline">baseline</option>
+          </select>
+        </label>
+
+        <label>
+          flex-grow
+          <input id="grow" type="number" step="1" min="0" value="0" />
+        </label>
+
+        <label>
+          flex-shrink
+          <input id="shrink" type="number" step="1" min="0" value="1" />
+        </label>
+
+        <label>
+          flex-basis (px/%/auto)
+          <input id="basis" type="text" value="auto" />
+        </label>
+      </div>
+
+      <div class="row utils">
+        <button id="resetPicked" class="btn">Скинути ВИБРАНИЙ</button>
+        <button id="resetAll" class="btn ghost">Скинути ВСІ</button>
+        <button id="copyCss" class="btn ghost">Скопіювати CSS контейнера</button>
+      </div>
+      <p class="hint">Підказка: коли обираєш інший елемент у списку, поля автоматично підтягують ЙОГО поточні значення.</p>
+    </section>
+
+    <!-- Preview -->
+    <section class="preview card">
+      <h2>3) Прев’ю</h2>
+      <div id="playground" class="row demo">
+        <div class="box red"   data-id="1">#1</div>
+        <div class="box green" data-id="2">#2</div>
+        <div class="box blue"  data-id="3">#3</div>
+        <div class="box orange" data-id="4">#4</div>
+        <div class="box violet" data-id="5">#5</div>
+      </div>
+      <p class="hint">Зменш ширину вікна або увімкни <em>wrap</em>, щоби побачити багаторядкову поведінку.</p>
+      <pre class="code mono" id="cssDump"></pre>
+    </section>
+
+    <!-- Theory -->
+    <section class="theory card">
+      <h2>4) ДЕТАЛЬНА довідка по Flexbox</h2>
+      <details open>
+        <summary><span class="mono">flex-direction</span> — головна вісь</summary>
+        <ul>
+          <li><b>row</b> — головна вісь горизонтальна (LTR); поперечна — вертикальна.</li>
+          <li><b>column</b> — головна вісь вертикальна; поперечна — горизонтальна.</li>
+          <li><b>*-reverse</b> інвертує порядок візуально, але DOM не змінюється (важливо для доступності).</li>
+          <li><b>Наслідок:</b> від вибору напряму залежить, як працюють <em>justify-content</em> (уздовж) і <em>align-*</em> (упоперек).</li>
+        </ul>
+      </details>
+      <details>
+        <summary><span class="mono">flex-wrap</span> — перенос рядків</summary>
+        <ul>
+          <li><b>nowrap</b> — усе в одному рядку; дефіцит місця розв’язується <em>flex-shrink</em>.</li>
+          <li><b>wrap</b> — дозволяє перенос; <b>wrap-reverse</b> — ряди у зворотному порядку по поперечній осі.</li>
+          <li><b>Порада:</b> у багаторядкових контейнерах зверни увагу на <em>align-content</em> — він вирівнює РЯДИ.</li>
+        </ul>
+      </details>
+      <details>
+        <summary><span class="mono">justify-content</span> — розподіл по головній осі</summary>
+        <ul>
+          <li><b>flex-start/center/flex-end</b> — “притиснути” групу.</li>
+          <li><b>space-between</b> — крайні елементи «прилипають» до країв, проміжки лише між внутрішніми.</li>
+          <li><b>space-around</b> — по півінтервалу з країв; внутрішні проміжки вдвічі більші за крайні.</li>
+          <li><b>space-evenly</b> — рівні інтервали й з країв, і між елементами.</li>
+        </ul>
+      </details>
+      <details>
+        <summary><span class="mono">align-items</span> (елементи) vs <span class="mono">align-content</span> (ряди)</summary>
+        <ul>
+          <li><b>align-items</b> працює в межах ОДНОГО рядка: <em>stretch</em> (за замовчуванням), <em>flex-start/center/flex-end</em>, <em>baseline</em>.</li>
+          <li><b>align-content</b> видно тільки коли рядків ≥ 2. Керує проміжками/вирівнюванням МІЖ рядками.</li>
+          <li><b>Типова помилка:</b> чекати ефекту від <em>align-content</em> при одному рядку — він не подіє.</li>
+        </ul>
+      </details>
+      <details>
+        <summary><span class="mono">gap</span> — проміжки без margin-хаков</summary>
+        <ul>
+          <li>Застосовується контейнером до проміжків між елементами/рядками, не впливає на крайній відступ контейнера.</li>
+          <li>Можна керувати окремо: <span class="mono">row-gap</span> / <span class="mono">column-gap</span>.</li>
+        </ul>
+      </details>
+      <details>
+        <summary><span class="mono">order</span> — візуальний порядок</summary>
+        <ul>
+          <li>Менше число ⇒ раніше в потоці. DOM не змінюється.</li>
+          <li><b>Доступність:</b> клавіша <kbd>Tab</kbd> і читачі екрана йдуть за DOM; надуживання <em>order</em> може збивати фокус.</li>
+        </ul>
+      </details>
+      <details>
+        <summary><span class="mono">flex-basis / flex-grow / flex-shrink</span> — тріада розміру</summary>
+        <ul>
+          <li><b>basis</b> — стартовий розмір item-а (наприклад, 160px, 30%, <em>auto</em>).</li>
+          <li><b>grow</b> — ділить лишок простору пропорційно коефіцієнтам (0 — не зростає).</li>
+          <li><b>shrink</b> — ділить дефіцит простору при нестачі місця (0 — не стискається, можливий overflow).</li>
+          <li><b>Порада:</b> Задати <span class="mono">flex</span> скорочено: <span class="mono">flex: grow shrink basis;</span></li>
+          <li><b>Нюанс:</b> при <span class="mono">flex-direction: column</span> <em>basis</em> і розподіл працюють по вертикалі.</li>
+        </ul>
+      </details>
+      <details>
+        <summary><span class="mono">align-self</span> — локальне перевизначення для item-а</summary>
+        <ul>
+          <li>Перекриває <em>align-items</em> для одного елемента: <em>auto</em>, <em>flex-start/center/flex-end</em>, <em>stretch</em>, <em>baseline</em>.</li>
+          <li><b>Кейс:</b> підсунути один блок до верху/низу, не змінюючи вирівнювання інших.</li>
+        </ul>
+      </details>
+      
+    </section>
+  </main>
+
+
+
+  <script src="js/flex-elements.js"></script>
+</body>
+</html>

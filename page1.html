@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Flexbox</title>
+  <link rel="stylesheet" href="css/style_p1.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Flexbox — інтерактивна міні‑довідка</h1>
+      <span class="tag"><code class="inline-code">display:flex</code> · <code class="inline-code">flex-direction</code> · <code class="inline-code">flex-wrap</code>· <code class="inline-code">flex-flow</code></span>
+        <!-- <code class="inline-code">display</code>, <code class="inline-code">flex-direction</code>, <code class="inline-code">flex-wrap</code>, <code class="inline-code">flex-flow</code></span> -->
+    </header>
+
+    <div class="grid">
+      <!-- LEFT: THEORY -->
+      <aside class="card">
+        <div class="pane">
+          <h2>1) Чому Flexbox?</h2>
+          <p>Класичні макети на <code class="inline-code">float</code>/<code class="inline-code">inline-block</code> мали проблеми: «схлопування» контейнера, складне вертикальне вирівнювання, різні відступи між рядками. Flexbox вирішує ці задачі завдяки <strong>одновимірному</strong> потоку вздовж головної осі та автоматичному перерахунку розмірів елементів.</p>
+
+          <h2>2) Контейнер та осі</h2>
+          <p>Увімкнувши <code class="inline-code">display: flex</code>, елемент стає <em>flex‑контейнером</em>, а його безпосередні діти — <em>flex‑елементами</em>. Є дві осі: <strong>головна</strong> (main) — визначається <code>flex-direction</code>, та <strong>поперечна</strong> (cross) — перпендикулярна до головної.</p>
+
+          <h2>3) Властивості контейнера</h2>
+          <div class="control">
+            <div>
+              <h3>display</h3>
+              <p class="hint">Вмикає flex‑контекст для дітей контейнера.</p>
+              <table class="tbl">
+                <tr class="row"><th>Значення</th><th>Опис</th></tr>
+                <tr class="row"><td><code>flex</code></td><td>Блочний контейнер (повний рядок).</td></tr>
+                <tr class="row"><td><code>inline-flex</code></td><td>Рядковий контейнер (вбудовується в текстовий потік).</td></tr>
+              </table>
+            </div>
+            <div>
+              <h3>flex-direction</h3>
+              <p class="hint">Задає головну вісь: напрямок розкладання елементів.</p>
+              <div class="chips">
+                <span class="chip"><code>row</code> (за замовч.) — головна вісь горизонтальна зліва направо.</span>
+                <span class="chip"><code>row-reverse</code> — справа наліво.</span>
+                <span class="chip"><code>column</code> — зверху вниз.</span>
+                <span class="chip"><code>column-reverse</code> — знизу вгору.</span>
+              </div>
+            </div>
+            <div>
+              <h3>flex-wrap</h3>
+              <p class="hint">Дозволяє перенос елементів на новий рядок/колонку.</p>
+              <div class="chips">
+                <span class="chip"><code>nowrap</code> (за замовч.) — все в одному рядку/колонці.</span>
+                <span class="chip"><code>wrap</code> — природний перенос.</span>
+                <span class="chip"><code>wrap-reverse</code> — перенос у зворотному напрямку поперечної осі.</span>
+              </div>
+            </div>
+            <div>
+              <h3>flex-flow</h3>
+              <p class="hint">Шортгенд для <code>flex-direction</code> + <code>flex-wrap</code>. Приклад: <code>flex-flow: row wrap</code>.</p>
+            </div>
+          </div>
+
+          <h3>Корисно пам'ятати</h3>
+          <ul class="muted list-tight">
+            <li><code>gap</code> працює в flex і керує проміжками між елементами без додаткових відступів.</li>
+            <li>Розміри елементів (min/max/width/height) впливають на перенесення при <code>flex-wrap</code>.</li>
+          </ul>
+          </div>
+      </aside>
+
+      <!-- RIGHT: INTERACTIVE DEMO -->
+      <main class="card demoCard">
+        <div class="pane">
+          <h2>Інтерактивний приклад</h2>
+          <p class="muted">Керуйте властивостями контейнера і дивіться, як змінюється компоновка.</p>
+        </div>
+        <div class="pane control" id="controls">
+          <label>display
+            <select id="displaySel">
+              <option value="flex">flex (блочний)</option>
+              <option value="inline-flex">inline-flex (рядковий)</option>
+            </select>
+          </label>
+          <label>flex-direction
+            <select id="directionSel">
+              <option>row</option>
+              <option>row-reverse</option>
+              <option>column</option>
+              <option>column-reverse</option>
+            </select>
+          </label>
+          <label>flex-wrap
+            <select id="wrapSel">
+              <option>nowrap</option>
+              <option>wrap</option>
+              <option>wrap-reverse</option>
+            </select>
+          </label>
+          <label>gap (px)
+            <input type="text" id="gapInp" value="12" inputmode="numeric" pattern="[0-9]*" />
+          </label>
+          <label>Шортгенд flex-flow (тільки для читання)
+            <input type="text" id="flowOut" value="row nowrap" readonly />
+          </label>
+          <p class="note">Підказка: значення <em>flex-flow</em> формується як «&lt;direction&gt; &lt;wrap&gt;», напр.: <code>row wrap</code>.</p>
+        </div>
+
+        <div class="pane">
+          <div class="canvasWrap">
+            <div id="flexbox" class="flexbox">
+              <div class="item"><span>1</span><small>84×64</small></div>
+              <div class="item" style="min-width:160px"><span>2</span><small>160×64</small></div>
+              <div class="item" style="min-height:96px"><span>3</span><small>84×96</small></div>
+              <div class="item"><span>4</span><small>84×64</small></div>
+              <div class="item"><span>5</span><small>84×64</small></div>
+              <div class="item" style="min-width:120px"><span>6</span><small>120×64</small></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pane">
+          <h3>Згенерований CSS для контейнера</h3>
+          <pre id="cssOut"><code>/* Копіюйте цей блок у свій проект */
+.container {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  /* або шортгенд */
+  /* flex-flow: row nowrap; */
+  gap: 12px;
+}</code></pre>
+        </div>
+      </main>
+    </div>
+
+    <section class="card" style="margin-top:18px">
+      <div class="pane">
+        <h2>Довідник параметрів (коротко)</h2>
+        <table class="tbl">
+          <tr class="row"><th>Властивість</th><th>Значення</th><th>Поведінка</th></tr>
+          <tr class="row"><td><code>display</code></td><td><code>flex</code> | <code>inline-flex</code></td><td>Створює flex‑контекст для дітей контейнера.</td></tr>
+          <tr class="row"><td><code>flex-direction</code></td><td><code>row</code> | <code>row-reverse</code> | <code>column</code> | <code>column-reverse</code></td><td>Визначає головну вісь та порядок елементів.</td></tr>
+          <tr class="row"><td><code>flex-wrap</code></td><td><code>nowrap</code> | <code>wrap</code> | <code>wrap-reverse</code></td><td>Керує перенесенням елементів на новий рядок/колонку.</td></tr>
+          <tr class="row"><td><code>flex-flow</code></td><td><em>шортгенд</em>: <code>&lt;direction&gt; &lt;wrap&gt;</code></td><td>Комбінуйте напр., <code>row wrap</code>.</td></tr>
+          <tr class="row"><td><code>gap</code></td><td><code>&lt;length&gt;</code> (px, rem…)</td><td>Проміжок між flex‑елементами (не зовнішні відступи).</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- НОВЕ: повні описи усіх згаданих параметрів та значень -->
+    <section class="card" style="margin-top:18px">
+      <div class="pane">
+        <h2>Повні описи параметрів і значень</h2>
+        <h3>Терміни</h3>
+        <ul class="list-tight">
+          <li><strong>Flex‑контейнер</strong> — елемент з <code>display:flex|inline-flex</code>. Визначає flex‑контекст.</li>
+          <li><strong>Flex‑елементи</strong> — <em>безпосередні</em> діти flex‑контейнера.</li>
+          <li><strong>Головна вісь (main axis)</strong> — напрямок, вздовж якого розташовуються елементи; визначається <code>flex-direction</code>.</li>
+          <li><strong>Поперечна вісь (cross axis)</strong> — перпендикуляр до головної осі.</li>
+        </ul>
+
+        <h3>display</h3>
+        <ul class="list-tight">
+          <li><code>flex</code> — блочний контейнер. Займає всю доступну ширину рядка.</li>
+          <li><code>inline-flex</code> — рядковий контейнер. Поводиться як inline‑елемент у батьківському потоці.</li>
+        </ul>
+
+        <h3>flex-direction (значення)</h3>
+        <ul class="list-tight">
+          <li><code>row</code> — головна вісь горизонтальна зліва направо (LTR). Порядок DOM зберігається.</li>
+          <li><code>row-reverse</code> — справа наліво; візуальний порядок інвертовано.</li>
+          <li><code>column</code> — вертикальна зверху вниз.</li>
+          <li><code>column-reverse</code> — вертикальна знизу вгору.</li>
+        </ul>
+        <p class="note">Примітка: <em>reverse</em> змінює лише візуальний порядок, а не DOM‑порядок (важливо для доступності та навігації з клавіатури).</p>
+
+        <h3>flex-wrap (значення)</h3>
+        <ul class="list-tight">
+          <li><code>nowrap</code> — усе в одному рядку/колонці; елементи можуть звужуватися.</li>
+          <li><code>wrap</code> — елементи переносяться на наступні рядки/колонки за потреби.</li>
+          <li><code>wrap-reverse</code> — перенесення з інверсією напрямку поперечної осі (верх/низ міняються місцями).</li>
+        </ul>
+
+        <h3>flex-flow (шортгенд)</h3>
+        <p>Комбінує <code>flex-direction</code> і <code>flex-wrap</code> в одному записі: <code>flex-flow: &lt;direction&gt; &lt;wrap&gt;</code>. Приклади: <code>row wrap</code>, <code>column nowrap</code>.</p>
+
+        <h3>gap</h3>
+        <ul class="list-tight">
+          <li>Тип: <code>&lt;length&gt;</code> або <code>&lt;percentage&gt;</code> (у flex переважно довжини).</li>
+          <li>Застосовується <em>між</em> flex‑елементами. Не додає відступів по краях контейнера.</li>
+          <li>Працює і в багаторядкових контейнерах (<code>wrap</code>), керуючи проміжками і по головній, і по поперечній осях (через <code>row-gap</code>/<code>column-gap</code>).</li>
+        </ul>
+
+        <h3>Додаткові згадані поняття</h3>
+        <ul class="list-tight">
+          <li><code>float</code> — застарілий спосіб колонок; використовувався для обтікання текстом, не для макетів.</li>
+          <li><code>inline-block</code> — елементи в рядок, але з «щілинами» між ними та без гнучкого вирівнювання.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="wrap foot" style="padding:12px 0 32px">
+      Модуль «Flexbox», базові властивості контейнера
+    </footer>
+  </div>
+
+  <script src="js/app_p1.js"></script>
+</body>
+</html>
